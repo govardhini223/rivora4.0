@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIVORA – AI-Powered Smart Canal Intelligence Network</title>
+    <!-- Google Fonts for modern premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for clean iconography -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- App Container -->
+    <div id="app-container">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <svg class="logo-svg" viewBox="0 0 24 24" width="28" height="28">
+                        <path d="M12 2L2 22h20L12 2zm0 4l6.5 13h-13L12 6z" fill="none" stroke="#00f0ff" stroke-width="2"/>
+                        <path d="M12 9c-1.66 0-3 1.34-3 3 0 2 3 5 3 5s3-3 3-5c0-1.66-1.34-3-3-3z" fill="#39ff14"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>RIVORA</h1>
+                    <span>Canal Intelligence</span>
+                </div>
+            </div>
+            
+            <nav id="scene-nav">
+                <div class="nav-section-title">Cinematic Scenes</div>
+                <ul class="scene-list">
+                    <li class="scene-item active" data-scene="0" data-time="0–15">
+                        <span class="scene-num">01</span>
+                        <span class="scene-name">Problem Statement</span>
+                        <span class="scene-time">0:00</span>
+                    </li>
+                    <li class="scene-item" data-scene="1" data-time="15–30">
+                        <span class="scene-num">02</span>
+                        <span class="scene-name">Traditional System</span>
+                        <span class="scene-time">0:15</span>
+                    </li>
+                    <li class="scene-item" data-scene="2" data-time="30–45">
+                        <span class="scene-num">03</span>
+                        <span class="scene-name">RIVORA Introduction</span>
+                        <span class="scene-time">0:30</span>
+                    </li>
+                    <li class="scene-item" data-scene="3" data-time="45–65">
+                        <span class="scene-num">04</span>
+                        <span class="scene-name">IoT Sensor Network</span>
+                        <span class="scene-time">0:45</span>
+                    </li>
+                    <li class="scene-item" data-scene="4" data-time="65–85">
+                        <span class="scene-num">05</span>
+                        <span class="scene-name">AI Intelligence Engine</span>
+                        <span class="scene-time">1:05</span>
+                    </li>
+                    <li class="scene-item" data-scene="5" data-time="85–105">
+                        <span class="scene-num">06</span>
+                        <span class="scene-name">AI Decision Support</span>
+                        <span class="scene-time">1:25</span>
+                    </li>
+                    <li class="scene-item" data-scene="6" data-time="105–120">
+                        <span class="scene-num">07</span>
+                        <span class="scene-name">Predictive Analytics</span>
+                        <span class="scene-time">1:45</span>
+                    </li>
+                    <li class="scene-item" data-scene="7" data-time="120–135">
+                        <span class="scene-num">08</span>
+                        <span class="scene-name">Digital Twin Model</span>
+                        <span class="scene-time">2:00</span>
+                    </li>
+                    <li class="scene-item" data-scene="8" data-time="135–150">
+                        <span class="scene-num">09</span>
+                        <span class="scene-name">Comparative Results</span>
+                        <span class="scene-time">2:15</span>
+                    </li>
+                    <li class="scene-item" data-scene="9" data-time="150–180">
+                        <span class="scene-num">10</span>
+                        <span class="scene-name">Future Horizon</span>
+                        <span class="scene-time">2:30</span>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button id="btn-sandbox-toggle" class="btn btn-secondary w-full">
+                    <i class="fa-solid fa-cubes"></i> Open Sandbox Mode
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Display Area -->
+        <main id="main-display">
+            <!-- Top Controls Header -->
+            <header id="top-header">
+                <div class="demo-mode-indicator">
+                    <span id="current-mode-badge" class="badge badge-primary">Cinematic Demo Mode</span>
+                    <span id="video-clock" class="jetbrains-font">0:00 / 2:30</span>
+                </div>
+                <div class="playback-controls">
+                    <button id="btn-prev" class="btn-icon" title="Previous Scene"><i class="fa-solid fa-backward-step"></i></button>
+                    <button id="btn-play-pause" class="btn-icon btn-accent" title="Play / Pause"><i class="fa-solid fa-play"></i></button>
+                    <button id="btn-next" class="btn-icon" title="Next Scene"><i class="fa-solid fa-forward-step"></i></button>
+                    <div class="speed-control-wrapper">
+                        <select id="play-speed">
+                            <option value="1">1x Speed</option>
+                            <option value="1.5">1.5x Speed</option>
+                            <option value="2">2x Speed</option>
+                        </select>
+                    </div>
+                    <button id="btn-voice-toggle" class="btn-icon" title="Mute/Unmute Narrator Voice"><i class="fa-solid fa-volume-xmark"></i></button>
+                </div>
+            </header>
+
+            <!-- Video/Simulation Stage -->
+            <section id="demo-stage">
+                <!-- Scene 1 Container: Problem Statement -->
+                <div class="scene active" id="scene-0">
+                    <div class="scene-background"></div>
+                    <div class="canvas-wrapper">
+                        <!-- Dynamic SVG layout representing canal system with issues -->
+                        <svg class="stage-svg" viewBox="0 0 1000 600">
+                            <!-- Definitions for patterns, gradients, and clips -->
+                            <defs>
+                                <pattern id="cracked-earth" width="40" height="40" patternUnits="userSpaceOnUse">
+                                    <path d="M 0,0 L 20,20 L 40,0 M 20,20 L 20,40 M 0,40 L 20,20 L 40,40" stroke="#4a3b32" stroke-width="1.5" fill="none"/>
+                                </pattern>
+                                <linearGradient id="reservoir-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#1a4d7c" />
+                                    <stop offset="100%" stop-color="#0d2a4a" />
+                                </linearGradient>
+                                <linearGradient id="dry-field-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#c2a649" />
+                                    <stop offset="100%" stop-color="#8c732b" />
+                                </linearGradient>
+                                <linearGradient id="flooded-field-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#2a7596" />
+                                    <stop offset="100%" stop-color="#144d66" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Background layout -->
+                            <rect width="1000" height="600" fill="#2d331e" class="bg-land"/>
+                            <!-- Dry Lands Area (Cracked Pattern) -->
+                            <rect x="50" y="320" width="350" height="230" fill="url(#cracked-earth)" opacity="0.6"/>
+                            <rect x="600" y="50" width="350" height="150" fill="url(#cracked-earth)" opacity="0.6"/>
+
+                            <!-- Reservoir -->
+                            <path d="M 50,50 C 150,40 300,80 350,150 C 370,180 300,280 200,300 C 100,320 30,220 50,50 Z" fill="url(#reservoir-grad)" class="reservoir-water"/>
+                            <text x="120" y="160" class="svg-label font-title" fill="#a0c0e0">MAIN RESERVOIR</text>
+                            
+                            <!-- Canal 1 (Overflowing) -->
+                            <path d="M 330,175 Q 450,150 550,220 T 900,220" fill="none" stroke="#256f96" stroke-width="40" stroke-linecap="round" class="canal-path overflow-canal"/>
+                            <path d="M 330,175 Q 450,150 550,220 T 900,220" fill="none" stroke="#48b2eb" stroke-width="20" stroke-linecap="round" class="canal-water flow-anim"/>
+                            
+                            <!-- Canal 2 (Dry/Very Little Water) -->
+                            <path d="M 230,285 Q 350,380 500,380 T 800,500" fill="none" stroke="#5c5443" stroke-width="25" stroke-linecap="round" class="canal-path"/>
+                            <path d="M 230,285 Q 350,380 500,380 T 800,500" fill="none" stroke="#3b88b3" stroke-width="4" stroke-linecap="round" class="canal-water dry-canal-water flow-anim-slow"/>
+
+                            <!-- Leakage point on Canal 1 -->
+                            <g class="leakage-indicator animated-pulse">
+                                <circle cx="560" cy="223" r="25" fill="#ff4d4d" fill-opacity="0.3" class="leak-pulse"/>
+                                <circle cx="560" cy="223" r="10" fill="#d93838"/>
+                                <path d="M 560,223 Q 540,250 530,280" fill="none" stroke="#3b88b3" stroke-width="8" stroke-linecap="round" class="leak-water-spray"/>
+                            </g>
+
+                            <!-- Flooded Village (Excess Water) -->
+                            <g class="village-flooded" transform="translate(750, 100)">
+                                <!-- Water puddles -->
+                                <ellipse cx="50" cy="60" rx="60" ry="20" fill="#256f96" opacity="0.6"/>
+                                <ellipse cx="20" cy="70" rx="30" ry="10" fill="#256f96" opacity="0.8"/>
+                                <!-- Houses half submerged -->
+                                <polygon points="20,40 40,20 60,40" fill="#a86858"/>
+                                <rect x="25" y="40" width="30" height="20" fill="#d9a08f"/>
+                                <rect x="35" y="50" width="10" height="10" fill="#4d4d4d"/>
+                            </g>
+
+                            <!-- Dry Fields / Waiting Farmers -->
+                            <g class="dry-fields" transform="translate(620, 420)">
+                                <rect x="0" y="0" width="100" height="70" rx="5" fill="url(#dry-field-grad)"/>
+                                <rect x="110" y="0" width="100" height="70" rx="5" fill="url(#dry-field-grad)"/>
+                                <text x="105" y="-15" class="svg-label font-body" fill="#ebd28f" text-anchor="middle">PARCHED FIELDS</text>
+                                <!-- Farmer icons -->
+                                <g transform="translate(50, 85)" class="farmer-waiting">
+                                    <circle cx="0" cy="-20" r="6" fill="#bf9d73"/>
+                                    <path d="M -8,5 L -4,-10 L 4,-10 L 8,5 Z" fill="#996a4a"/>
+                                    <line x1="0" y1="5" x2="-4,20" stroke="#bf9d73" stroke-width="3"/>
+                                    <line x1="0" y1="5" x2="4,20" stroke="#bf9d73" stroke-width="3"/>
+                                    <line x1="-12" y1="20" x2="-6" y2="-15" stroke="#73543d" stroke-width="2"/>
+                                </g>
+                            </g>
+
+                            <!-- Problem Floating Badges -->
+                            <g class="badge-problem p-badge-1" transform="translate(480, 130)">
+                                <rect x="0" y="0" width="150" height="35" rx="18" fill="#120c0d" stroke="#ff4d4d" stroke-width="2" class="glass-rect"/>
+                                <text x="75" y="22" class="badge-text" fill="#ff4d4d" text-anchor="middle">WATER LEAKAGE</text>
+                            </g>
+                            <g class="badge-problem p-badge-2" transform="translate(730, 20)">
+                                <rect x="0" y="0" width="120" height="35" rx="18" fill="#120c0d" stroke="#ff4d4d" stroke-width="2" class="glass-rect"/>
+                                <text x="60" y="22" class="badge-text" fill="#ff4d4d" text-anchor="middle">OVERFLOW</text>
+                            </g>
+                            <g class="badge-problem p-badge-3" transform="translate(360, 430)">
+                                <rect x="0" y="0" width="180" height="35" rx="18" fill="#120c0d" stroke="#ff9f43" stroke-width="2" class="glass-rect"/>
+                                <text x="90" y="22" class="badge-text" fill="#ff9f43" text-anchor="middle">UNEVEN DISTRIBUTION</text>
+                            </g>
+                            <g class="badge-problem p-badge-4" transform="translate(60, 390)">
+                                <rect x="0" y="0" width="165" height="35" rx="18" fill="#120c0d" stroke="#ff9f43" stroke-width="2" class="glass-rect"/>
+                                <text x="82.5" y="22" class="badge-text" fill="#ff9f43" text-anchor="middle">MANUAL MONITORING</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Scene 2 Container: Existing Traditional System -->
+                <div class="scene" id="scene-1">
+                    <div class="scene-background grayscale-overlay"></div>
+                    <div class="canvas-wrapper">
+                        <svg class="stage-svg" viewBox="0 0 1000 600">
+                            <rect width="1000" height="600" fill="#c0c0c0" class="bg-land-gray"/>
+                            
+                            <!-- Canal Outline (Grayed Out) -->
+                            <path d="M 50,150 Q 300,120 500,220 T 950,220" fill="none" stroke="#777" stroke-width="30" stroke-linecap="round"/>
+                            <path d="M 50,150 Q 300,120 500,220 T 950,220" fill="none" stroke="#999" stroke-width="10" stroke-linecap="round"/>
+
+                            <!-- Canal Gate Structure (Traditional Hand-cranked Gate) -->
+                            <g transform="translate(480, 160)">
+                                <rect x="-15" y="0" width="15" height="100" fill="#666" stroke="#444"/>
+                                <rect x="40" y="0" width="15" height="100" fill="#666" stroke="#444"/>
+                                <rect x="-20" y="-10" width="80" height="15" fill="#333"/>
+                                <circle cx="20" cy="-25" r="18" fill="#222" stroke="#fff" stroke-width="2" class="gear-rotate"/>
+                                <line x1="20" y1="-25" x2="32" y2="-13" stroke="#fff" stroke-width="3"/>
+                                <rect x="0" y="30" width="40" height="70" fill="#444" stroke="#111" class="traditional-gate-plate"/>
+                            </g>
+
+                            <!-- Officers manually checking level and writing in registers -->
+                            <g class="traditional-workers" transform="translate(250, 200)">
+                                <path d="M -50,50 L 300,50" stroke="#555" stroke-width="4"/>
+                                <g transform="translate(50, 0)">
+                                    <circle cx="0" cy="-30" r="10" fill="#999"/>
+                                    <path d="M -12,-15 L 12,-15 L 8,30 L -8,30 Z" fill="#555"/>
+                                    <line x1="10" y1="10" x2="35" y2="90" stroke="#222" stroke-width="3" class="measuring-rod"/>
+                                    <line x1="-5" y1="-10" x2="15" y2="20" stroke="#555" stroke-width="4"/>
+                                </g>
+
+                                <g transform="translate(180, 0)">
+                                    <circle cx="0" cy="-30" r="10" fill="#999"/>
+                                    <path d="M -12,-15 L 12,-15 L 8,30 L -8,30 Z" fill="#333"/>
+                                    <polygon points="12,-5 25,-10 30,10 17,15" fill="#d0c0a0" stroke="#333"/>
+                                </g>
+                            </g>
+
+                            <!-- Vehicle travelling to inspect canals -->
+                            <g class="traditional-vehicle" transform="translate(680, 380)">
+                                <rect x="0" y="0" width="160" height="50" rx="10" fill="#555"/>
+                                <rect x="10" y="-30" width="90" height="35" rx="5" fill="#555"/>
+                                <rect x="20" y="-23" width="30" height="20" fill="#888"/>
+                                <rect x="60" y="-23" width="30" height="20" fill="#888"/>
+                                <circle cx="35" cy="50" r="20" fill="#111" stroke="#fff" stroke-width="2" class="wheel-rotate"/>
+                                <circle cx="125" cy="50" r="20" fill="#111" stroke="#fff" stroke-width="2" class="wheel-rotate"/>
+                            </g>
+
+                            <!-- Register Book Floating Closeup Graphic -->
+                            <g class="floating-register" transform="translate(780, 60)">
+                                <rect x="0" y="0" width="150" height="110" rx="8" fill="#e8e5dc" stroke="#444" stroke-width="3"/>
+                                <line x1="75" y1="5" x2="75" y2="105" stroke="#777" stroke-dasharray="2 2"/>
+                                <line x1="15" y1="25" x2="65" y2="25" stroke="#222" stroke-width="2"/>
+                                <line x1="15" y1="40" x2="55" y2="40" stroke="#222" stroke-width="1.5"/>
+                                <line x1="15" y1="55" x2="60" y2="55" stroke="#ff3b30" stroke-width="1.5"/>
+                                <text x="15" y="85" font-family="monospace" font-size="10" fill="#ff3b30">MANUAL LEDGER</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Scene 3 Container: Introduction of RIVORA -->
+                <div class="scene" id="scene-2">
+                    <div class="scene-background"></div>
+                    <div class="canvas-wrapper">
+                        <div class="hologram-intro-card glass">
+                            <span class="holo-subtitle">INTRODUCING</span>
+                            <h2 class="holo-title animated-glow">RIVORA</h2>
+                            <p class="holo-description">AI-Powered Smart Canal Intelligence Network</p>
+                            <div class="holo-divider"></div>
+                            <span class="holo-tagline">Transforming Traditional Canals into Smart Connected Infrastructure</span>
+                        </div>
+                        <svg class="stage-svg" viewBox="0 0 1000 600">
+                            <defs>
+                                <pattern id="digital-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00f0ff" stroke-width="0.5" opacity="0.2"/>
+                                </pattern>
+                            </defs>
+                            <rect width="1000" height="600" fill="url(#digital-grid)"/>
+
+                            <path id="energy-spine-1" d="M 50,200 Q 300,100 550,220 T 900,220" fill="none" stroke="#00f0ff" stroke-width="3" opacity="0.8" class="energy-path"/>
+                            <path id="energy-spine-2" d="M 230,285 Q 350,380 500,380 T 800,500" fill="none" stroke="#00f0ff" stroke-width="3" opacity="0.8" class="energy-path"/>
+
+                            <circle cx="0" cy="0" r="8" fill="#00f0ff" class="energy-pulse-node">
+                                <animateMotion dur="3s" repeatCount="indefinite" path="M 50,200 Q 300,100 550,220 T 900,220" />
+                            </circle>
+                            <circle cx="0" cy="0" r="8" fill="#39ff14" class="energy-pulse-node">
+                                <animateMotion dur="4s" repeatCount="indefinite" path="M 230,285 Q 350,380 500,380 T 800,500" />
+                            </circle>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Scene 4 Container: IoT Network -->
+                <div class="scene" id="scene-3">
+                    <div class="scene-background"></div>
+                    <div class="canvas-wrapper">
+                        <svg class="stage-svg" viewBox="0 0 1000 600">
+                            <rect width="1000" height="600" fill="#060c18"/>
+                            
+                            <!-- Canal System (Glowing Cyan) -->
+                            <path d="M 50,150 Q 300,120 500,220 T 950,220" fill="none" stroke="#061c30" stroke-width="30" stroke-linecap="round"/>
+                            <path d="M 50,150 Q 300,120 500,220 T 950,220" fill="none" stroke="#00f0ff" stroke-width="12" stroke-linecap="round" class="flow-anim"/>
+
+                            <path d="M 230,225 Q 350,340 500,340 T 850,480" fill="none" stroke="#061c30" stroke-width="25" stroke-linecap="round"/>
+                            <path d="M 230,225 Q 350,340 500,340 T 850,480" fill="none" stroke="#00f0ff" stroke-width="8" stroke-linecap="round" class="flow-anim-slow"/>
+
+                            <!-- Sensor placements with floating icons and names -->
+                            <!-- Sensor 1: Water Level Sensor -->
+                            <g class="sensor-node iot-sensor" transform="translate(180, 140)" data-sensor="Water Level Sensor" data-desc="Measures real-time canal depth to prevent overflow & structural risk.">
+                                <circle cx="0" cy="0" r="18" fill="#081426" stroke="#00f0ff" stroke-width="2" class="sensor-bg"/>
+                                <circle cx="0" cy="0" r="32" fill="none" stroke="#00f0ff" stroke-width="1" class="ping-wave"/>
+                                <path d="M -5,-8 L -5,8 M 5,-8 L 5,8 M -8,0 L 8,0" stroke="#00f0ff" stroke-width="2" fill="none"/>
+                                <path d="M 0,-18 L 0,-42" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="2 2"/>
+                                <rect x="-70" y="-72" width="140" height="25" rx="5" fill="#081426" stroke="#00f0ff" stroke-width="1"/>
+                                <text x="0" y="-55" class="svg-sensor-label" text-anchor="middle">Water Level Sensor</text>
+                            </g>
+
+                            <!-- Sensor 2: Flow Sensor -->
+                            <g class="sensor-node iot-sensor" transform="translate(420, 185)" data-sensor="Flow Sensor" data-desc="Detects water speed/velocity and volumetric flow rate across channels.">
+                                <circle cx="0" cy="0" r="18" fill="#081426" stroke="#00f0ff" stroke-width="2" class="sensor-bg"/>
+                                <circle cx="0" cy="0" r="32" fill="none" stroke="#00f0ff" stroke-width="1" class="ping-wave" style="animation-delay: 0.5s;"/>
+                                <path d="M -8,-5 L 0,8 L 8,-5" stroke="#00f0ff" stroke-width="2" fill="none"/>
+                                <path d="M 0,-18 L 0,-42" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="2 2"/>
+                                <rect x="-55" y="-72" width="110" height="25" rx="5" fill="#081426" stroke="#00f0ff" stroke-width="1"/>
+                                <text x="0" y="-55" class="svg-sensor-label" text-anchor="middle">Flow Sensor</text>
+                            </g>
+
+                            <!-- Sensor 3: Soil Moisture Sensor -->
+                            <g class="sensor-node iot-sensor" transform="translate(680, 380)" data-sensor="Soil Moisture Sensor" data-desc="Monitors agricultural fields to determine actual irrigation water demands.">
+                                <circle cx="0" cy="0" r="18" fill="#081426" stroke="#00f0ff" stroke-width="2" class="sensor-bg"/>
+                                <circle cx="0" cy="0" r="32" fill="none" stroke="#00f0ff" stroke-width="1" class="ping-wave" style="animation-delay: 1s;"/>
+                                <path d="M 0,-18 L 0,-42" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="2 2"/>
+                                <rect x="-75" y="-72" width="150" height="25" rx="5" fill="#081426" stroke="#00f0ff" stroke-width="1"/>
+                                <text x="0" y="-55" class="svg-sensor-label" text-anchor="middle">Soil Moisture Sensor</text>
+                            </g>
+
+                            <!-- Sensor 4: Leakage Sensor -->
+                            <g class="sensor-node iot-sensor" transform="translate(650, 220)" data-sensor="Leakage Sensor" data-desc="Utilizes acoustic & pressure monitors to isolate canal wall leaks early.">
+                                <circle cx="0" cy="0" r="18" fill="#081426" stroke="#00f0ff" stroke-width="2" class="sensor-bg"/>
+                                <circle cx="0" cy="0" r="32" fill="none" stroke="#00f0ff" stroke-width="1" class="ping-wave" style="animation-delay: 1.5s;"/>
+                                <path d="M 0,-18 L 0,-42" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="2 2"/>
+                                <rect x="-60" y="-72" width="120" height="25" rx="5" fill="#081426" stroke="#00f0ff" stroke-width="1"/>
+                                <text x="0" y="-55" class="svg-sensor-label" text-anchor="middle">Leakage Sensor</text>
+                            </g>
+
+                            <!-- Sensor 5: Gate Position Sensor -->
+                            <g class="sensor-node iot-sensor" transform="translate(800, 460)" data-sensor="Gate Position Sensor" data-desc="Tracks physical gate opening height in millimeters for precise release control.">
+                                <circle cx="0" cy="0" r="18" fill="#081426" stroke="#00f0ff" stroke-width="2" class="sensor-bg"/>
+                                <circle cx="0" cy="0" r="32" fill="none" stroke="#00f0ff" stroke-width="1" class="ping-wave" style="animation-delay: 2s;"/>
+                                <path d="M 0,-18 L 0,-42" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="2 2"/>
+                                <rect x="-70" y="-72" width="140" height="25" rx="5" fill="#081426" stroke="#00f0ff" stroke-width="1"/>
+                                <text x="0" y="-55" class="svg-sensor-label" text-anchor="middle">Gate Position Sensor</text>
+                            </g>
+
+                            <!-- Cloud Upload Data Animation -->
+                            <g transform="translate(500, 50)" class="cloud-hub">
+                                <rect x="-90" y="-20" width="180" height="40" rx="20" fill="#0c1e36" stroke="#00f0ff" stroke-width="2"/>
+                                <text x="0" y="6" class="svg-label font-title" fill="#00f0ff" text-anchor="middle">RIVORA CLOUD</text>
+                            </g>
+
+                            <path d="M 180,122 Q 250,50 410,50" fill="none" stroke="#00f0ff" stroke-width="1.5" opacity="0.4" stroke-dasharray="5 5"/>
+                            <path d="M 420,167 Q 450,90 490,70" fill="none" stroke="#00f0ff" stroke-width="1.5" opacity="0.4" stroke-dasharray="5 5"/>
+                            <path d="M 650,202 Q 600,100 510,70" fill="none" stroke="#00f0ff" stroke-width="1.5" opacity="0.4" stroke-dasharray="5 5"/>
+                            <path d="M 680,362 Q 600,150 510,70" fill="none" stroke="#00f0ff" stroke-width="1.5" opacity="0.4" stroke-dasharray="5 5"/>
+                            <path d="M 800,442 Q 650,200 510,70" fill="none" stroke="#00f0ff" stroke-width="1.5" opacity="0.4" stroke-dasharray="5 5"/>
+                        </svg>
+                        
+                        <!-- Mini info tooltip box -->
+                        <div id="sensor-info-panel" class="glass info-panel">
+                            <h4>Sensor Diagnostics</h4>
+                            <p id="sensor-details">Hover or tap on a sensor to view its role in the smart canal network.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scene 5 Container: AI Intelligence Engine -->
+                <div class="scene" id="scene-4">
+                    <div class="scene-background"></div>
+                    <div class="canvas-wrapper">
+                        <div class="control-center-layout">
+                            <div class="dashboard-grid">
+                                <div class="panel glass live-map-panel">
+                                    <div class="panel-header">
+                                        <span class="pulsing-green-dot"></span> LIVE NETWORK METRICS
+                                    </div>
+                                    <div class="map-view-container">
+                                        <svg class="inline-map-svg" viewBox="0 0 500 300">
+                                            <rect width="500" height="300" fill="#040b17" rx="8"/>
+                                            <path d="M 40,80 Q 200,60 300,120 T 460,120" fill="none" stroke="#1d4d73" stroke-width="12" stroke-linecap="round"/>
+                                            <path d="M 40,80 Q 200,60 300,120 T 460,120" fill="none" stroke="#00f0ff" stroke-width="6" stroke-linecap="round" class="flow-anim"/>
+                                            
+                                            <circle cx="150" cy="72" r="12" fill="#39ff14" opacity="0.3" class="ping-wave"/>
+                                            <circle cx="150" cy="72" r="4" fill="#39ff14"/>
+                                            <text x="150" y="55" fill="#a0b0c0" font-size="9" text-anchor="middle">RESERVOIR INPUT</text>
+
+                                            <circle cx="340" cy="120" r="12" fill="#39ff14" opacity="0.3" class="ping-wave"/>
+                                            <circle cx="340" cy="120" r="4" fill="#39ff14"/>
+                                            <text x="340" y="105" fill="#a0b0c0" font-size="9" text-anchor="middle">SOIL MOISTURE HIGH</text>
+
+                                            <circle cx="440" cy="120" r="12" fill="#ff4d4d" opacity="0.3" class="ping-wave"/>
+                                            <circle cx="440" cy="120" r="4" fill="#ff4d4d"/>
+                                            <text x="440" y="105" fill="#ff4d4d" font-size="9" text-anchor="middle">LEAK RISK ZONE</text>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <div class="panel glass ai-parameters-panel">
+                                    <div class="panel-header">AI METRIC ENGINE</div>
+                                    <div class="metrics-list">
+                                        <div class="metric-row">
+                                            <span class="label">Reservoir Level</span>
+                                            <span class="value cyan-glow" id="stat-reservoir">92.4%</span>
+                                        </div>
+                                        <div class="metric-row">
+                                            <span class="label">Water Demand</span>
+                                            <span class="value text-warning" id="stat-demand">Medium-Low</span>
+                                        </div>
+                                        <div class="metric-row">
+                                            <span class="label">Soil Moisture Avg</span>
+                                            <span class="value text-success" id="stat-moisture">42%</span>
+                                        </div>
+                                        <div class="metric-row">
+                                            <span class="label">Rain Forecast</span>
+                                            <span class="value text-info" id="stat-rain">5.2 mm (12h)</span>
+                                        </div>
+                                        <div class="metric-row">
+                                            <span class="label">Estimated Leakage Prob</span>
+                                            <span class="value text-danger" id="stat-leak">2.8%</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="panel glass neural-net-panel">
+                                    <div class="panel-header">PROBABILISTIC NEURAL ENGINE</div>
+                                    <div class="canvas-box">
+                                        <div class="neural-nodes-container">
+                                            <div class="neural-layer">
+                                                <div class="node node-input" style="animation-delay: 0.1s;"></div>
+                                                <div class="node node-input" style="animation-delay: 0.2s;"></div>
+                                                <div class="node node-input" style="animation-delay: 0.3s;"></div>
+                                            </div>
+                                            <div class="neural-layer">
+                                                <div class="node node-hidden" style="animation-delay: 0.4s;"></div>
+                                                <div class="node node-hidden" style="animation-delay: 0.5s;"></div>
+                                                <div class="node node-hidden" style="animation-delay: 0.6s;"></div>
+                                            </div>
+                                            <div class="neural-layer">
+                                                <div class="node node-output" style="animation-delay: 0.7s;"></div>
+                                                <div class="node node-output" style="animation-delay: 0.8s;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scene 6 Container: AI Decision Support -->
+                <div class="scene" id="scene-5">
+                    <div class="scene-background"></div>
+                    <div class="canvas-wrapper">
+                        <div class="decision-support-container">
+                            <div class="decision-card glass">
+                                <div class="card-badge"><i class="fa-solid fa-microchip"></i> RIVORA RECOMMENDATION</div>
+                                <h2>AI Gate Adjustments</h2>
+                                <p class="card-desc">AI recommends adjusting release gates based on reduced regional irrigation demand and incoming weather fronts.</p>
+                                
+                                <div class="rec-details-grid">
+                                    <div class="rec-card border-cyan">
+                                        <span class="rec-title">Proposed Action</span>
+                                        <span class="rec-value text-accent" id="rec-action-text">Release 1.8 m³/s</span>
+                                        <span class="rec-sub">Gate 4 Adjustment: -15%</span>
+                                    </div>
+                                    <div class="rec-card border-green">
+                                        <span class="rec-title">Canal Health</span>
+                                        <span class="rec-value text-success">94%</span>
+                                        <span class="rec-sub">Leakage Risk: Low</span>
+                                    </div>
+                                    <div class="rec-card border-orange">
+                                        <span class="rec-title">Flood Risk Score</span>
+                                        <span class="rec-value text-warning">Medium (42%)</span>
+                                        <span class="rec-sub">Expected Rain Shift</span>
+                                    </div>
+                                    <div class="rec-card border-blue">
+                                        <span class="rec-title">Efficiency Index</span>
+                                        <span class="rec-value text-info">98.2%</span>
+                                        <span class="rec-sub">Water Allocation Optimized</span>
+                                    </div>
+                                </div>
+
+                                <div class="approval-action-block">
+                                    <p class="approval-disclaimer"><i class="fa-solid fa-circle-info"></i> Security Protocol: Human authorization required before physical gate actuation.</p>
+                                    <div class="button-group">
+                                        <button id="btn-reject-rec" class="btn btn-secondary">Decline</button>
+                                        <button id="btn-approve-rec" class="btn btn-accent pulsing-btn">Approve & Execute</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="interactive-gate-visual glass">
+                                <div class="visual-header">GATE 4 ACTUATION SIMULATOR</div>
+                                <svg class="gate-svg" viewBox="0 0 300 400">
+                                    <rect x="50" y="50" width="40" height="300" fill="#6c7a86" stroke="#4b5563"/>
+                                    <rect x="210" y="50" width="40" height="300" fill="#6c7a86" stroke="#4b5563"/>
+                                    <rect x="90" y="30" width="120" height="40" fill="#374151" stroke="#1f2937"/>
+                                    
+                                    <rect x="145" y="70" width="10" height="100" fill="#9ca3af" stroke="#4b5563"/>
+                                    <rect x="140" y="160" width="20" height="15" fill="#3b82f6" stroke="#1d4ed8"/>
+                                    
+                                    <path d="M 0,330 Q 150,320 300,330 L 300,400 L 0,400 Z" fill="#1d4d73"/>
+                                    <path id="gate-water-flow" d="M 90,320 Q 150,290 210,320 L 210,400 L 90,400 Z" fill="#38bdf8" opacity="0.6" class="gate-water-anim"/>
+
+                                    <rect id="physical-gate" x="90" y="190" width="120" height="150" fill="#475569" stroke="#1e293b"/>
+                                    
+                                    <circle cx="150" cy="50" r="10" fill="#ef4444" id="gate-status-led" class="glowing-red-led"/>
+                                    <text id="gate-status-txt" x="150" y="18" fill="#a0b0c0" font-size="10" text-anchor="middle">STATUS: WAITING APPROVAL</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scene 7 Container: Predictive Analytics -->
+                <div class="scene" id="scene-6">
+                    <div class="scene-background"></div>
+                    <div class="canvas-wrapper">
+                        <div class="predictive-analytics-layout">
+                            <div class="environment-column">
+                                <div class="sky-weather-layer">
+                                    <svg class="weather-clouds" viewBox="0 0 400 200">
+                                        <g fill="#475569" opacity="0.8">
+                                            <path d="M 50,150 A 40,40 0 0,1 90,110 A 50,50 0 0,1 180,90 A 60,60 0 0,1 280,100 A 40,40 0 0,1 320,140 Z"/>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="ground-canal-segment">
+                                    <svg viewBox="0 0 400 200">
+                                        <path d="M 0,100 Q 200,90 400,110" fill="none" stroke="#0077b6" stroke-width="30"/>
+                                        <g class="predicted-leak-group">
+                                            <circle cx="210" cy="98" r="16" fill="#f43f5e" opacity="0.4" class="ping-wave"/>
+                                            <circle cx="210" cy="98" r="6" fill="#f43f5e"/>
+                                            <line x1="210" y1="98" x2="260" y2="140" stroke="#f43f5e" stroke-width="1.5"/>
+                                            <rect x="235" y="140" width="130" height="40" rx="5" fill="#1e1b1b" stroke="#f43f5e" stroke-width="1"/>
+                                            <text x="300" y="156" fill="#f43f5e" font-size="9" font-weight="bold" text-anchor="middle">LEAK DETECTED</text>
+                                            <text x="300" y="172" fill="#e2e8f0" font-size="8" text-anchor="middle">Gate 4 Sector (+/- 2m)</text>
+                                        </g>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="alert-dashboard-column">
+                                <div class="panel glass border-danger pulse-border">
+                                    <div class="panel-header alert-header"><i class="fa-solid fa-triangle-exclamation text-danger"></i> DYNAMIC FLOOD WARNING</div>
+                                    <div class="panel-body">
+                                        <div class="alert-item">
+                                            <span class="alert-title">Incident Type</span>
+                                            <span class="alert-desc text-danger font-bold">Rainfall Inflow Forecast (25mm expected)</span>
+                                        </div>
+                                        <div class="alert-item">
+                                            <span class="alert-title">Recommended Adjustment</span>
+                                            <span class="alert-desc text-warning">Divert flow to Reservoir B, close Gate 4 by 40%</span>
+                                        </div>
+                                        <div class="alert-item">
+                                            <span class="alert-title">Estimated Water Demand Tomorrow</span>
+                                            <span class="alert-desc text-info">Minimal (12% of baseline)</span>
+                                        </div>
+                                        <div class="alert-item">
+                                            <span class="alert-title">Maintenance Dispatched</span>
+                                            <span class="alert-desc text-success">Team 2 dispatched to Gate 4 Sector</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scene 8 Container: Digital Twin -->
+                <div class="scene" id="scene-7">
+                    <div class="scene-background"></div>
+                    <div class="canvas-wrapper">
+                        <div class="digital-twin-wrapper">
+                            <div class="twin-controls glass">
+                                <h3>Digital Twin Explorer</h3>
+                                <p class="sub">Dynamic 3D virtual copy of the canal network updating live from field telemetry.</p>
+                                <div class="rotate-buttons">
+                                    <button id="btn-rotate-left" class="btn btn-secondary"><i class="fa-solid fa-rotate-left"></i> Rotate Left</button>
+                                    <button id="btn-rotate-right" class="btn btn-secondary"><i class="fa-solid fa-rotate-right"></i> Rotate Right</button>
+                                </div>
+                                <div class="twin-stats-panel">
+                                    <div class="twin-stat"><span class="title">Sync Status</span><span class="val text-success">ONLINE (100ms lag)</span></div>
+                                    <div class="twin-stat"><span class="title">Model Scaling</span><span class="val">1:1 Virtual Link</span></div>
+                                    <div class="twin-stat"><span class="title">Data Streams</span><span class="val">18 Sensors Active</span></div>
+                                </div>
+                            </div>
+
+                            <div class="isometric-stage-wrapper">
+                                <div class="isometric-projection-container" id="digital-twin-isometric">
+                                    <svg class="isometric-svg" viewBox="0 0 800 600" width="100%" height="100%">
+                                        <g id="twin-isometric-group" transform="translate(400, 300) scale(1, 0.6) rotate(45)">
+                                            <rect x="-300" y="-300" width="600" height="600" fill="none" stroke="#00d2ff" stroke-width="1" stroke-dasharray="10 10" opacity="0.3"/>
+                                            
+                                            <rect x="-260" y="-260" width="160" height="160" fill="none" stroke="#00f0ff" stroke-width="2"/>
+                                            <rect x="-250" y="-250" width="140" height="140" fill="#0c2a4a" opacity="0.6"/>
+                                            
+                                            <path d="M -100,-180 L 100,-180 L 250,50 L 250,250" fill="none" stroke="#00f0ff" stroke-width="8"/>
+                                            <path d="M -180,-100 L -180,100 L 50,250 L 250,250" fill="none" stroke="#00f0ff" stroke-width="6"/>
+
+                                            <g transform="translate(100, -180)">
+                                                <rect x="-15" y="-15" width="30" height="30" fill="none" stroke="#39ff14" stroke-width="2"/>
+                                            </g>
+                                            <g transform="translate(250, 150)">
+                                                <rect x="-15" y="-15" width="30" height="30" fill="none" stroke="#00f0ff" stroke-width="2"/>
+                                            </g>
+
+                                            <g transform="translate(10, 0)">
+                                                <circle cx="0" cy="0" r="10" fill="#081426" stroke="#00f0ff" stroke-width="2"/>
+                                                <line x1="0" y1="0" x2="0" y2="-60" stroke="#00f0ff" stroke-dasharray="3 3"/>
+                                                <g transform="translate(0, -60)">
+                                                    <rect x="-40" y="-18" width="80" height="24" rx="4" fill="#081426" stroke="#00f0ff"/>
+                                                    <text x="0" y="15" fill="#00f0ff" font-size="10" text-anchor="middle" font-weight="bold">2.4 m³/s</text>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scene 9 Container: Before vs After Split screen -->
+                <div class="scene" id="scene-8">
+                    <div class="scene-background"></div>
+                    <div class="canvas-wrapper">
+                        <div class="comparison-slider-container">
+                            <div class="slider-side slider-before">
+                                <div class="side-label badge-danger">BEFORE RIVORA</div>
+                                <div class="illustration-before full-size">
+                                    <svg viewBox="0 0 1000 600" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                                        <rect width="1000" height="600" fill="#4d4c4a"/>
+                                        <path d="M 0,200 L 1000,400" stroke="#6b5b4a" stroke-width="35" fill="none"/>
+                                        <rect x="150" y="80" width="200" height="150" fill="#756754" stroke="#877764"/>
+                                        <text x="250" y="160" fill="#ebd28f" font-size="20" font-weight="bold" text-anchor="middle">PARCHED CROPS</text>
+                                        
+                                        <circle cx="500" cy="300" r="20" fill="#ff4d4d"/>
+                                        <text x="500" y="270" fill="#ff4d4d" font-size="16" font-weight="bold" text-anchor="middle">LEAKAGE ZONE</text>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="slider-side slider-after">
+                                <div class="side-label badge-success">AFTER RIVORA</div>
+                                <div class="illustration-after full-size">
+                                    <svg viewBox="0 0 1000 600" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                                        <rect width="1000" height="600" fill="#082b13"/>
+                                        <path d="M 0,200 L 1000,400" stroke="#0077b6" stroke-width="35" fill="none" class="flow-anim"/>
+                                        <rect x="150" y="80" width="200" height="150" fill="#2d6a4f" stroke="#40916c"/>
+                                        <text x="250" y="160" fill="#fff" font-size="20" font-weight="bold" text-anchor="middle">BUMPER HARVEST</text>
+
+                                        <circle cx="500" cy="300" r="20" fill="#39ff14" class="ping-wave"/>
+                                        <circle cx="500" cy="300" r="6" fill="#39ff14"/>
+                                        <text x="500" y="270" fill="#39ff14" font-size="16" font-weight="bold" text-anchor="middle">SMART SENSORS SECURE</text>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="slider-handle">
+                                <div class="handle-button">
+                                    <i class="fa-solid fa-arrows-left-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scene 10 Container: Future Horizon -->
+                <div class="scene" id="scene-9">
+                    <div class="scene-background sunrise-bg"></div>
+                    <div class="canvas-wrapper">
+                        <div class="final-title-container">
+                            <div class="sunrise-overlay"></div>
+                            <div class="platform-hologram">
+                                <h1 class="platform-main-title font-title animated-glow">RIVORA</h1>
+                                <p class="platform-subtitle">AI-Powered Decision Intelligence Platform</p>
+                                <p class="platform-scope">for Smart Canal Management</p>
+                                <div class="tagline-box">
+                                    "Right Water &bull; Right Place &bull; Right Time"
+                                </div>
+                            </div>
+                            <div class="platform-credits">
+                                <span>Advanced Decision Support System for Government & Irrigation Officials</span>
+                            </div>
+                        </div>
+                        <svg class="stage-svg" viewBox="0 0 1000 600">
+                            <defs>
+                                <linearGradient id="sunrise-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#ff7e5f" />
+                                    <stop offset="60%" stop-color="#feb47b" />
+                                    <stop offset="100%" stop-color="#081426" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="1000" height="600" fill="url(#sunrise-sky)"/>
+                            <circle cx="500" cy="380" r="100" fill="#fffcda" opacity="0.8" class="sun-rise-anim"/>
+
+                            <path d="M 0,450 Q 250,420 500,460 T 1000,440 L 1000,600 L 0,600 Z" fill="#1b4332"/>
+                            <path d="M 0,490 Q 350,470 700,510 T 1000,480 L 1000,600 L 0,600 Z" fill="#2d6a4f" opacity="0.8"/>
+                            
+                            <path d="M 500,460 L 400,600 L 600,600 Z" fill="#0077b6"/>
+                            <path d="M 500,460 L 450,600 L 550,600 Z" fill="#0096c7" opacity="0.8"/>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Narration HUD Caption Bar -->
+            <footer id="narration-hud" class="glass">
+                <div class="narrator-indicator">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                    <span>NARRATOR</span>
+                </div>
+                <div class="narration-content">
+                    <p id="narration-text" class="typewriter-text">Loading narration script...</p>
+                </div>
+                <div class="scene-progress-bar">
+                    <div id="active-scene-progress"></div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Script imports -->
+    <script src="app.js"></script>
+</body>
+</html>
